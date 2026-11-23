@@ -24,6 +24,6 @@ services:
     build:
       context: ./
     ports:
-      - "10000:10000"
+      - "${HOST_PORT}:10000"
 
 # docker compose up --force-recreate --detach --build

@@ -1,3 +1,5 @@
+REM first param is container name (optional, defaults to mind)
+
 echo off
 if [%1]==[] goto :noparam
 

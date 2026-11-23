@@ -1,3 +1,6 @@
+REM first param is container name (optional, defaults to mind)
+REM second param is port name (optional, defaults to 10000)
+
 echo off
 
 if [%1]==[] goto :noparam

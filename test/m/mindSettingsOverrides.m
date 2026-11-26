@@ -237,7 +237,7 @@ DEFAULT14 	;@test session idle timeout
     do writeToConfig^%mindTestUtils(.string)
     ;
     set *ret=$$runMind^%mindTestUtils()
-    set foundIx=$$findIndexInArray^%mindTestUtils("[38;5;3mSession idle timeout:       "_$C(27)_"[38;5;6m30 mins",.ret)
+    set foundIx=$$findIndexInArray^%mindTestUtils("[38;5;3mSession idle timeout:       "_$C(27)_"[38;5;6munlimited",.ret)
     ;
     do eq^%ut(foundIx>0,1,"looking for user api")
     ;

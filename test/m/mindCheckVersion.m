@@ -26,7 +26,7 @@ CHECKVERSION1	;@test -----------------  CMake     -
 	quit
 CHECKVERSION2	;@test
 	quit
-CHECKVERSION3 	;@test with no params
+CHECKVERSION3 	;@test
     new ret,command,buffer
     new CMakeFile,ix,found,str,versionServer,versionCurrent
     ;

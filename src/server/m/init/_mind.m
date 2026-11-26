@@ -62,7 +62,7 @@ start(params)
 	set %mindParams("serverInfo")=""                                    ; INTERNAL: get infos pre-populated, to speed up login
 	set %mindParams("zroutines")=""                                     ; INTERNAL: original $zroutines, to restore after testing .so and M files
 	set %mindParams("serverPid")=""                                     ; INTERNAL: process Id of the MIND server
-	set %mindParams("idleTimeout")=30                                   ; number of MINUTES of inactivity on the socket before to suicide
+	set %mindParams("idleTimeout")=0                                    ; number of MINUTES of inactivity on the socket before to suicide
 	set %mindParams("idleTimeout","ut")=0                               ; INTERNAL: $zut/1E6, internally used by idleTimeout
 	set %mindParams("idleTimeout","socketTimeout")=60                   ; INTERNAL: number of SECONDS to timeout and trigger the ticker
 	set %mindParams("sigusr2")=0                                        ; INTERNAL: true if SIGUSR2 can be processed

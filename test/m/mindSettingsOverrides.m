@@ -919,3 +919,210 @@ EXECERR4 	;@test log-exec-failure-as-error override with conf, then switch
 	quit
 	;
 	;
+SOCKNAGLE0	;@test
+    quit
+SOCKNAGLE1	;@test -----------------  socket-nagle
+	quit
+SOCKNAGLE2	;@test
+	quit
+SOCKNAGLE3 	;@test socket-nagle override with conf
+    new string,LF,ret,foundIx
+    ;
+    set LF=$zchar(10)
+    ;
+    ; create a new one
+    set string="socket-nagle=yes"
+    do writeToConfig^%mindTestUtils(.string)
+    ;
+    set *ret=$$runMind^%mindTestUtils()
+    set found=$$findStringInArray^%mindTestUtils("Socket nagle algorithm:     "_$C(27)_"[38;5;6mYes",.ret)
+    ;
+    do eq^%ut(found>0,1,"")
+    ;
+	quit
+	;
+	;
+SOCKNAGLE4 	;@test socket-nagle override with conf, then switch
+    new string,LF,ret,foundIx
+    ;
+    set LF=$zchar(10)
+    ;
+    ; create a new one
+    set string="socket-nagle=Yes"
+    do writeToConfig^%mindTestUtils(.string)
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-nagle=no")
+    set found=$$findStringInArray^%mindTestUtils("Socket nagle algorithm:     "_$C(27)_"[38;5;6mNo",.ret)
+    ;
+    do eq^%ut(found>0,1,"looking for uapi-dir")
+    ;
+	quit
+	;
+	;
+SOCKBFSIZE0	;@test
+    quit
+SOCKBFSIZE1	;@test -----------------  socket-zbfsize
+	quit
+SOCKBFSIZE2	;@test
+	quit
+SOCKBFSIZE3 	;@test socket-zbfsize override with conf
+    new string,LF,ret,foundIx
+    ;
+    set LF=$zchar(10)
+    ;
+    ; create a new one
+    set string="socket-zbfsize=2048"
+    do writeToConfig^%mindTestUtils(.string)
+    ;
+    set *ret=$$runMind^%mindTestUtils()
+    set found=$$findStringInArray^%mindTestUtils("Socket YDB rbuffer size:    "_$C(27)_"[38;5;6m2048",.ret)
+    ;
+    do eq^%ut(found>0,1,"")
+    ;
+	quit
+	;
+	;
+SOCKBFSIZE4 	;@test socket-zbfsize override with conf, then switch
+    new string,LF,ret,foundIx
+    ;
+    set LF=$zchar(10)
+    ;
+    ; create a new one
+    set string="socket-zbfsize=2048"
+    do writeToConfig^%mindTestUtils(.string)
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-zbfsize=1024")
+    set found=$$findStringInArray^%mindTestUtils("Socket YDB rbuffer size:    "_$C(27)_"[38;5;6m1024",.ret)
+    ;
+    do eq^%ut(found>0,1,"looking for uapi-dir")
+    ;
+	quit
+	;
+	;
+SOCKIBFSIZE0	;@test
+    quit
+SOCKIBFSIZE1	;@test -----------------  socket-zibfsize
+	quit
+SOCKIBFSIZE2	;@test
+	quit
+SOCKIBFSIZE3 	;@test socket-zbfsize override with conf
+    new string,LF,ret,foundIx
+    ;
+    set LF=$zchar(10)
+    ;
+    ; create a new one
+    set string="socket-zibfsize=2048"
+    do writeToConfig^%mindTestUtils(.string)
+    ;
+    set *ret=$$runMind^%mindTestUtils()
+    set found=$$findStringInArray^%mindTestUtils("Socket Kernel rbuffer size: "_$C(27)_"[38;5;6m2048",.ret)
+    ;
+    do eq^%ut(found>0,1,"")
+    ;
+	quit
+	;
+	;
+SOCKIBFSIZE4 	;@test socket-zibfsize override with conf, then switch
+    new string,LF,ret,foundIx
+    ;
+    set LF=$zchar(10)
+    ;
+    ; create a new one
+    set string="socket-zibfsize=2048"
+    do writeToConfig^%mindTestUtils(.string)
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-zibfsize=1024")
+    set found=$$findStringInArray^%mindTestUtils("Socket Kernel rbuffer size: "_$C(27)_"[38;5;6m1024",.ret)
+    ;
+    do eq^%ut(found>0,1,"looking for uapi-dir")
+    ;
+	quit
+	;
+	;
+SOCKPOOLINT0	;@test
+    quit
+SOCKPOOLINT1	;@test -----------------  socket-pool-interval
+	quit
+SOCKPOOLINT2	;@test
+	quit
+SOCKPOOLINT3 	;@test socket-zbfsize override with conf
+    new string,LF,ret,foundIx
+    ;
+    set LF=$zchar(10)
+    ;
+    ; create a new one
+    set string="socket-pool-interval=200"
+    do writeToConfig^%mindTestUtils(.string)
+    ;
+    set *ret=$$runMind^%mindTestUtils()
+    set found=$$findStringInArray^%mindTestUtils("Socket pool interval:       "_$C(27)_"[38;5;6m200",.ret)
+    ;
+    do eq^%ut(found>0,1,"")
+    ;
+	quit
+	;
+	;
+SOCKPOOLINT4 	;@test socket-pool-interval override with conf, then switch
+    new string,LF,ret,foundIx
+    ;
+    set LF=$zchar(10)
+    ;
+    ; create a new one
+    set string="socket-pool-interval=200"
+    do writeToConfig^%mindTestUtils(.string)
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-pool-interval=100")
+    set found=$$findStringInArray^%mindTestUtils("Socket pool interval:       "_$C(27)_"[38;5;6m100",.ret)
+    ;
+    do eq^%ut(found>0,1,"looking for uapi-dir")
+    ;
+	quit
+	;
+	;
+
+
+
+
+
+
+
+JSONMRECLENGTH0	;@test
+    quit
+JSONMRECLENGTH1	;@test -----------------  stringify-m-record-length
+	quit
+JSONMRECLENGTH2	;@test
+	quit
+JSONMRECLENGTH3 	;@test stringify-m-record-length override with conf
+    new string,LF,ret,foundIx
+    ;
+    set LF=$zchar(10)
+    ;
+    ; create a new one
+    set string="stringify-m-record-length=2048"
+    do writeToConfig^%mindTestUtils(.string)
+    ;
+    set *ret=$$runMind^%mindTestUtils()
+    set found=$$findStringInArray^%mindTestUtils("Stringify M record length:: "_$C(27)_"[38;5;6m2048",.ret)
+    ;
+    do eq^%ut(found>0,1,"")
+    ;
+	quit
+	;
+	;
+JSONMRECLENGTH4 	;@test stringify-m-record-length override with conf, then switch
+    new string,LF,ret,foundIx
+    ;
+    set LF=$zchar(10)
+    ;
+    ; create a new one
+    set string="stringify-m-record-length=2048"
+    do writeToConfig^%mindTestUtils(.string)
+    ;
+    set *ret=$$runMind^%mindTestUtils("--stringify-m-record-length=1024")
+    set found=$$findStringInArray^%mindTestUtils("Stringify M record length:: "_$C(27)_"[38;5;6m1024",.ret)
+    ;
+    do eq^%ut(found>0,1,"looking for uapi-dir")
+    ;
+	quit
+	;
+	;

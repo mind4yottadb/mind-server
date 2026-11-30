@@ -1576,6 +1576,146 @@ PROT9 	;@test good syntax, good param, upper case
 	quit
 	;
 	;
+UDSFILE0	;@test
+    quit
+UDSFILE1	;@test -----------------  uds-file       -
+	quit
+UDSFILE2	;@test
+	quit
+UDSFILE3 	;@test bad syntax
+    new string,LF,ret,found
+    ;
+    set LF=$zchar(10)
+    ;
+    ; create a new one
+    set string="uds file"
+    do writeToConfig^%mindTestUtils(.string)
+    ;
+    set *ret=$$runMind^%mindTestUtils()
+    set found=$$findStringInArray^%mindTestUtils("Warning on line 1: Invalid switch",.ret)
+    ;
+    do eq^%ut(found,1,"error not found")
+    ;
+	quit
+	;
+	;
+UDSFILE4 	;@test bad syntax
+    new string,LF,ret,found
+    ;
+    set LF=$zchar(10)
+    ;
+    ; create a new one
+    set string="uds-fi"
+    do writeToConfig^%mindTestUtils(.string)
+    ;
+    set *ret=$$runMind^%mindTestUtils()
+    set found=$$findStringInArray^%mindTestUtils("Warning on line 1: Invalid switch",.ret)
+    ;
+    do eq^%ut(found,1,"error not found")
+    ;
+	quit
+	;
+	;
+UDSFILE5 	;@test good syntax, no path
+    new string,LF,ret,found
+    ;
+    set LF=$zchar(10)
+    ;
+    ; create a new one
+    set string="uds-file="
+    do writeToConfig^%mindTestUtils(.string)
+    ;
+    set *ret=$$runMind^%mindTestUtils()
+    set found=$$findStringInArray^%mindTestUtils(" line 1: must provide a filename",.ret)
+    ;
+    do eq^%ut(found,1,"error not found")
+    ;
+	quit
+	;
+	;
+UDSFILE6 	;@test too short
+    new string,LF,ret,found
+    ;
+    set LF=$zchar(10)
+    ;
+    ; create a new one
+    set string="uds-file=s"
+    do writeToConfig^%mindTestUtils(.string)
+    ;
+    set *ret=$$runMind^%mindTestUtils()
+    set found=$$findStringInArray^%mindTestUtils("Warning on line 1: Filename must be longer than 2 character",.ret)
+    ;
+    do eq^%ut(found,1,"error not found")
+    ;
+	quit
+	;
+	;
+UDSFILE8 	;@test good syntax, valid path
+    new string,LF,ret,foundIx
+    ;
+    set LF=$zchar(10)
+    ;
+    ; create a new one
+    set string="uds-file=$ydb_dist/plugin/etc/mind"
+    do writeToConfig^%mindTestUtils(.string)
+    ;
+    set *ret=$$runMind^%mindTestUtils()
+    set foundIx=$$findIndexInArray^%mindTestUtils("conf file processed",.ret)
+    ;
+    do eq^%ut(foundIx>0,1,"should have no dump inbetween")
+    ;
+	quit
+	;
+	;
+UDSFILE9 	;@test good syntax, file, no equal separator
+    new string,LF,ret,found
+    ;
+    set LF=$zchar(10)
+    ;
+    ; create a new one
+    set string="uds-file $ydb_dist/plugin/etc/mind/mind.conf"
+    do writeToConfig^%mindTestUtils(.string)
+    ;
+    set *ret=$$runMind^%mindTestUtils()
+    set found=$$findStringInArray^%mindTestUtils("Warning on line 1: Invalid switch",.ret)
+    ;
+    do eq^%ut(found,1,"error not found")
+    ;
+	quit
+	;
+	;
+UDSFILE10 	;@test good syntax, valid path
+    new string,LF,ret,found
+    ;
+    set LF=$zchar(10)
+    ;
+    ; create a new one
+    set string="uapi-dir=$ydb_dist/plugin/etc/mind/"
+    do writeToConfig^%mindTestUtils(.string)
+    ;
+    set *ret=$$runMind^%mindTestUtils()
+    set found=$$findStringInArray^%mindTestUtils("File: users has errors...",.ret)
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+UDSFILE11 	;@test good syntax, path with file instead of dir
+    new string,LF,ret,found
+    ;
+    set LF=$zchar(10)
+    ;
+    ; create a new one
+    set string="uapi-dir=$ydb_dist/plugin/etc/mind/users.json"
+    do writeToConfig^%mindTestUtils(.string)
+    ;
+    set *ret=$$runMind^%mindTestUtils()
+    set found=$$findStringInArray^%mindTestUtils("Warning on line 1: Path is not a directory",.ret)
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
 CONWIDTH0	;@test
     quit
 CONWIDTH1	;@test -----------------  console-width       -
@@ -2491,7 +2631,7 @@ SOCKZIBFSIZE9 	;@test good syntax, valid param
     set LF=$zchar(10)
     ;
     ; create a new one
-    set string="socket-1048576=1048577"
+    set string="socket-1048576=1024"
     do writeToConfig^%mindTestUtils(.string)
     ;
     set *ret=$$runMind^%mindTestUtils()

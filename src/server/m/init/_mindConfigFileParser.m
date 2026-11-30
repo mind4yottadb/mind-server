@@ -191,7 +191,7 @@ closeFile
 	. ; ******************************
 	. if parLeft="socket-zibfsize" do  quit
 	. . if parRight=""!(parRight<1024)!(parRight>1048576) write !,%mindTrm("red"),"  Warning on line ",ix,": socket-zibfsize must be between 1024 and 1048576..." quit
-	. . set %mindParams("socketzibfsize")=parRight
+	. . set %mindParams("socketZibfsize")=parRight
 	. ;
 	. ; ******************************
 	. ; stringify-m-record-length=value

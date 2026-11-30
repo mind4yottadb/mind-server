@@ -57,5 +57,5 @@ echo "Global exit code: "$exitCode
 
 exit $exitCode
 
-# current total: 520
+# current total: ~ 550
 

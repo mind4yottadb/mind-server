@@ -1187,3 +1187,436 @@ EXECERR10 	;@test --log-exec-failure-as-error with good value
 	quit
 	;
 	;
+SOCKETZBFSIZE0	;@test-
+    quit
+SOCKETZBFSIZE1	;@test -----------------  --socket-zbfsize     -
+	quit
+SOCKETZBFSIZE2	;@test
+	quit
+SOCKETZBFSIZE3 	;@test --socket-zbfsize with bad syntax
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-zbfsiz")
+    set found=$$findStringInArray^%mindTestUtils("--socket-zbfsiz not supported",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKETZBFSIZE4 	;@test --socket-zbfsize with no value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-zbfsize")
+    set found=$$findStringInArray^%mindTestUtils("--socket-zbfsize must be between 1024 and 1048576",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKETZBFSIZE5 	;@test --socket-zbfsize with no value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-zbfsize=")
+    set found=$$findStringInArray^%mindTestUtils("--socket-zbfsize must be between 1024 and 1048576",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKETZBFSIZE6 	;@test --socket-zbfsize with bad value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-zbfsize=-1-23")
+    set found=$$findStringInArray^%mindTestUtils("--socket-zbfsize must be between 1024 and 1048576",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKETZBFSIZE7 	;@test --socket-zbfsize with bad value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-zbfsize=1048577")
+    set found=$$findStringInArray^%mindTestUtils("--socket-zbfsize must be between 1024 and 1048576",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKETZBFSIZE8 	;@test --socket-zbfsize with good value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-zbfsize=2000")
+    set found=$$findStringInArray^%mindTestUtils("[38;5;6m2000",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKETZBFSIZE9 	;@test --socket-zbfsize with good value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-zbfsize=1234")
+    set found=$$findStringInArray^%mindTestUtils("1234 bytes",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKETZIBFSIZE0	;@test-
+    quit
+SOCKETZIBFSIZE1	;@test -----------------  --socket-zibfsize     -
+	quit
+SOCKETZIBFSIZE2	;@test
+	quit
+SOCKETZIBFSIZE3 	;@test --socket-zibfsize with bad syntax
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-zbfsiz")
+    set found=$$findStringInArray^%mindTestUtils("--socket-zbfsiz not supported",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKETZIBFSIZE4 	;@test --socket-zibfsize with no value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-zibfsize")
+    set found=$$findStringInArray^%mindTestUtils("--socket-zibfsize must be between 1024 and 1048576",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKETZIBFSIZE5 	;@test --socket-zibfsize with no value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-zibfsize=")
+    set found=$$findStringInArray^%mindTestUtils("--socket-zibfsize must be between 1024 and 1048576",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKETZIBFSIZE6 	;@test --socket-zibfsize with bad value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-zibfsize=-1-23")
+    set found=$$findStringInArray^%mindTestUtils("--socket-zibfsize must be between 1024 and 1048576",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKETZIBFSIZE7 	;@test --socket-zibfsize with bad value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-zibfsize=1048577")
+    set found=$$findStringInArray^%mindTestUtils("--socket-zibfsize must be between 1024 and 1048576",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKETZIBFSIZE8 	;@test --socket-zibfsize with good value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-zibfsize=2000")
+    set found=$$findStringInArray^%mindTestUtils("[38;5;6m2000",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKETZIBFSIZE9 	;@test --socket-zibfsize with good value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-zibfsize=1234")
+    set found=$$findStringInArray^%mindTestUtils("1234 bytes",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKNAGLE0	;@test-
+    quit
+SOCKNAGLE1	;@test -----------------  --socket-nagle     -
+	quit
+SOCKNAGLE2	;@test
+	quit
+SOCKNAGLE3 	;@test --socket-nagle with bad syntax
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-nagl")
+    set found=$$findStringInArray^%mindTestUtils("--socket-nagl not supported",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKNAGLE4 	;@test --socket-nagle with no value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-nagle")
+    set found=$$findStringInArray^%mindTestUtils("--socket-nagle requires yes or no",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKNAGLE5 	;@test --socket-nagle with no value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-nagle=")
+    set found=$$findStringInArray^%mindTestUtils("--socket-nagle requires yes or no",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKNAGLE6 	;@test --socket-nagle with bad value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-nagle=test")
+    set found=$$findStringInArray^%mindTestUtils("--socket-nagle: only yes and no supported",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKNAGLE7 	;@test --socket-nagle with good value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-nagle=yes")
+    set found=$$findStringInArray^%mindTestUtils("Socket nagle algorithm:     "_$C(27)_"[38;5;6mYes",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKNAGLE8 	;@test --socket-nagle with good value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-nagle=YeS")
+    set found=$$findStringInArray^%mindTestUtils("Socket nagle algorithm:     "_$C(27)_"[38;5;6mYes",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKNAGLE9 	;@test --socket-nagle with good value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-nagle=NO")
+    set found=$$findStringInArray^%mindTestUtils("Socket nagle algorithm:     "_$C(27)_"[38;5;6mNo",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKNAGLE10 	;@test --socket-nagle with good value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-nagle=No")
+    set found=$$findStringInArray^%mindTestUtils("Socket nagle algorithm:     "_$C(27)_"[38;5;6mNo",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKETPOOLINT0	;@test-
+    quit
+SOCKETPOOLINT1	;@test -----------------  --socket-pool-interval     -
+	quit
+SOCKETPOOLINT2	;@test
+	quit
+SOCKETPOOLINT3 	;@test --socket-pool-interval with bad syntax
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-pool-interva")
+    set found=$$findStringInArray^%mindTestUtils("--socket-pool-interva not supported",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKETPOOLINT4 	;@test --socket-pool-interval with no value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-pool-interval")
+    set found=$$findStringInArray^%mindTestUtils("--socket-pool-interval must be between 1 and 900",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKETPOOLINT5 	;@test --socket-pool-interval with no value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-pool-interval=")
+    set found=$$findStringInArray^%mindTestUtils("--socket-pool-interval must be between 1 and 900",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKETPOOLINT6 	;@test --socket-pool-interval with bad value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-pool-interval=-1-23")
+    set found=$$findStringInArray^%mindTestUtils("--socket-pool-interval must be between 1 and 900",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKETPOOLINT7 	;@test --socket-pool-interval with bad value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-pool-interval=1048577")
+    set found=$$findStringInArray^%mindTestUtils("--socket-pool-interval must be between 1 and 900",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKETPOOLINT8 	;@test --socket-pool-interval with good value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-pool-interval=900")
+    set found=$$findStringInArray^%mindTestUtils("[38;5;6m900 ms.",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+SOCKETPOOLINT9 	;@test --socket-pool-interval with good value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--socket-pool-interval=123")
+    set found=$$findStringInArray^%mindTestUtils("123 ms.",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+
+
+
+
+
+
+
+JSONMRECLENGTH0	;@test-
+    quit
+JSONMRECLENGTH1	;@test -----------------  --stringify-m-record-length     -
+	quit
+JSONMRECLENGTH2	;@test
+	quit
+JSONMRECLENGTH3 	;@test --stringify-m-record-length with bad syntax
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--stringify-m-record-lengt")
+    set found=$$findStringInArray^%mindTestUtils("--stringify-m-record-lengt not supported",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+JSONMRECLENGTH4 	;@test --stringify-m-record-length with no value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--stringify-m-record-length")
+    set found=$$findStringInArray^%mindTestUtils("--stringify-m-record-length must be between 256 and 1048576",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+JSONMRECLENGTH5 	;@test --stringify-m-record-length with no value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--stringify-m-record-length=")
+    set found=$$findStringInArray^%mindTestUtils("--stringify-m-record-length must be between 256 and 1048576",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+JSONMRECLENGTH6 	;@test --stringify-m-record-length with bad value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--stringify-m-record-length=-255")
+    set found=$$findStringInArray^%mindTestUtils("--stringify-m-record-length must be between 256 and 1048576",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+JSONMRECLENGTH7 	;@test --stringify-m-record-length with bad value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--stringify-m-record-length=1048577")
+    set found=$$findStringInArray^%mindTestUtils("--stringify-m-record-length must be between 256 and 1048576",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+JSONMRECLENGTH8 	;@test --stringify-m-record-length with good value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--stringify-m-record-length=900")
+    set found=$$findStringInArray^%mindTestUtils("[38;5;6m900 bytes",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;
+JSONMRECLENGTH9 	;@test --stringify-m-record-length with good value
+    new ret,found
+    ;
+    set *ret=$$runMind^%mindTestUtils("--stringify-m-record-length=1234")
+    set found=$$findStringInArray^%mindTestUtils("1234 bytes",.ret)
+    ;
+    do eq^%ut(found,1,"string not found")
+    ;
+	quit
+	;
+	;

@@ -93,9 +93,14 @@ start ;
     . if $piece($device,",",1) do log^%mindLogger(%mindTrm("red")_"TLS ERROR: "_$piece($device,",",2,99)) do errorHandler(1)
     ;
 	; ----------------------
+	; setup the socket
+	; ----------------------
+	set socketParams="(chset=""M"":delim=$zchar(10):z"_$select(%mindParams("socketNagle"):"",1:"no")_"delay:morereadtime="_%mindParams("socketPoolInterval")_":zbfsize="_%mindParams("socketZbfsize")_":zibfsize="_%mindParams("socketZibfsize")_")"
+	use %mindTcp:@socketParams
+	;
+	; ----------------------
 	; get the app name as first messages
 	; ----------------------
-	use %mindTcp:(chset="M":delim=$zchar(10):znodelay:morereadtime=1)
 	read %mindAppName:3
 	set %mindAppName=$zpiece(%mindAppName,":",2)
     ;

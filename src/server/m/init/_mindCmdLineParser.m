@@ -31,6 +31,11 @@
 ; --idle-timeout=nnn
 ; --ctrl-c=value
 ; --log-exec-failure-as-error
+; --socket-nagle
+; --socket-pool-interval
+; --socket-zbfsize
+; --socket-zbifsize
+; --stringify-m-record-length
 ;
 parse(params,checkHelpOnly) ;
 	new paramsA,param,ix,ret,debugMode,found
@@ -147,6 +152,43 @@ parse(params,checkHelpOnly) ;
 	. . set %mindParams("userApiDir")=parRight
 	. ;
 	. ; ******************************
+	. ; --socket-nagle
+	. ; ******************************
+	. if parLeft="--socket-nagle" do  quit
+	. . if parRight="" write !,%mindTrm("red"),"--socket-nagle requires yes or no..." goto terminate
+	. . set parRight=$zconvert(parRight,"U")
+	. . if parRight'="YES",parRight'="NO" write !,%mindTrm("red"),"--socket-nagle: only yes and no supported..." goto terminate
+	. . set %mindParams("socketNagle")=$select(parRight="YES":1,1:0)
+	. ;
+	. ; ******************************
+	. ; --socket-pool-interval
+	. ; ******************************
+	. if parLeft="--socket-pool-interval" do  quit
+	. . if parRight=""!(parRight<1)!(parRight>900) write !,%mindTrm("red"),"--socket-pool-interval must be between 1 and 900..." goto terminate
+	. . set %mindParams("socketPoolInterval")=parRight
+	. ;
+	. ; ******************************
+	. ; --socket-zbfsize
+	. ; ******************************
+	. if parLeft="--socket-zbfsize" do  quit
+	. . if parRight=""!(parRight<1024)!(parRight>1048576) write !,%mindTrm("red"),"--socket-zbfsize must be between 1024 and 1048576..." goto terminate
+	. . set %mindParams("socketZbfsize")=parRight
+	. ;
+	. ; ******************************
+	. ; --socket-zibfsize
+	. ; ******************************
+	. if parLeft="--socket-zibfsize" do  quit
+	. . if parRight=""!(parRight<1024)!(parRight>1048576) write !,%mindTrm("red"),"--socket-zibfsize must be between 1024 and 1048576..." goto terminate
+	. . set %mindParams("socketZibfsize")=parRight
+	. ;
+	. ; ******************************
+	. ; --stringify-m-record-length
+	. ; ******************************
+	. if parLeft="--stringify-m-record-length" do  quit
+	. . if parRight=""!(parRight<256)!(parRight>1048576) write !,%mindTrm("red"),"--stringify-m-record-length must be between 256 and 1048576..." goto terminate
+	. . set %mindParams("stringifyMRecordLength")=parRight
+	. ;
+	. ; ******************************
 	. ; --protocol=value
 	. ; ******************************
 	. if parLeft="--protocol" do  quit
@@ -208,33 +250,38 @@ parse(params,checkHelpOnly) ;
 	quit
 	;
 dumpHelp
-	write !,"MIND for YottaDB version "_%mindVersion,!,"Copyright (C)2025 DnaSoft B.V.",!
+	write !,"MIND for YottaDB version "_%mindVersion,!,"Copyright (C)2025-2027 DnaSoft B.V.",!
 	write !,"Available parameters:"
 	write !!,"INFORMATION"
-	write !,"--version)",?30,"Display the software version"
-	write !,"--help",?30,"Display this text"
+	write !,"--version)",?45,"Display the software version"
+	write !,"--help",?45,"Display this text"
 	write !!,"COMMUNICATION"
-	write !,"--protocol={TCP || UDS})",?30,"Select the transport protocol. Default is TCP"
-	write !,"--port={nnn}",?30,"Changes the default socket number (3000)"
-	write !,"--use-tls={yes || no}",?30,"Turns on or off the TLS encryption"
-	write !,"--uds-file={filename}",?30,"The name of the uds file. Default is mindm"
+	write !,"--protocol={TCP || UDS})",?45,"Select the transport protocol. Default is TCP"
+	write !,"--port={nnn}",?45,"Changes the default socket number (4450)"
+	write !,"--use-tls={yes || no}",?45,"Turns on or off the TLS encryption"
+	write !,"--uds-file={filename}",?45,"The name of the uds file. Default is mindm"
+	write !,"--socket-nagle={yes || no}",?45,"If the socket uses the nagle algorithm. Default is NO"
+	write !,"--socket-pool-interval={1 || 900}",?45,"The socket pool interval in ms. Default is 1 ms."
+	write !,"--socket-zbfsize={1024 || 1048576}",?45,"The size in bytes that YottaDB allocates for the read buffer. Default is 4096 bytes"
+	write !,"--socket-zibfsize={1024 || 1048576}",?45,"The size in bytes that the kernel allocates for the read buffer. Default is 4096 bytes"
+	write !,"--stringify-m-record-length={256 || 1048576}",?45,"The size in bytes of the M array record. Default is 16384 bytes"
 	write !!,"LOGGING"
-	write !,"--log-level={level}",?30,"Select out of: "_$zextract(%mindParams("logLevels"),2,$zlength(%mindParams("logLevels"))-1)
-	write !,"--log-file={file}",?30,"Sets the file to be used for logging"
-	write !,"--dump-request={yes || no}",?30,"Dumps the request command and parameters in the log"
-	write !,"--dump-response={yes || no}",?30,"Dumps the response in the log"
-	write !,"--error-dump={level}",?30,"Select out of none, brief, extended"
-	write !,"--log-exec-failure-as-error",?30,"Select out of yes or no"
-	write !,"--console-width",?30,"The width of the log console line. Does not apply to file logging"
+	write !,"--log-level={level}",?45,"Select out of: "_$zextract(%mindParams("logLevels"),2,$zlength(%mindParams("logLevels"))-1)
+	write !,"--log-file={file}",?45,"Sets the file to be used for logging"
+	write !,"--dump-request={yes || no}",?45,"Dumps the request command and parameters in the log"
+	write !,"--dump-response={yes || no}",?45,"Dumps the response in the log"
+	write !,"--error-dump={level}",?45,"Select out of none, brief, extended"
+	write !,"--log-exec-failure-as-error",?45,"Select out of yes or no"
+	write !,"--console-width",?45,"The width of the log console line. Does not apply to file logging"
 	write !!,"STATISTICS"
-	write !,"--statistics={level}",?30,"Select out of off, grand, details"
+	write !,"--statistics={level}",?45,"Select out of off, grand, details"
 	write !!,"APPS"
-	write !,"--uapi-dir=/dir",?30,"override the default uApi dir"
-	write !,"--show-app-details",?30,"Display detailed information about the uAPI apps found"
+	write !,"--uapi-dir=/dir",?45,"override the default uApi dir"
+	write !,"--show-app-details",?45,"Display detailed information about the uAPI apps found"
 	write !!,"SYSTEM"
-	write !,"--session-idle-timeout",?30,"The amount of time (in minutes) to wait before ending a session. 0 means no limit"
-	write !,"--ctrl-c=value",?30,"The action taken when CTRL-C is pressed. Can be either server-only or all-processes"
-	write !,"--init-only",?30,"Perform initialization ONLY: for debug purposes!!!"
+	write !,"--session-idle-timeout",?45,"The amount of time (in minutes) to wait before ending a session. 0 means no limit"
+	write !,"--ctrl-c=value",?45,"The action taken when CTRL-C is pressed. Can be either server-only or all-processes"
+	write !,"--init-only",?45,"Perform initialization ONLY: for debug purposes!!!"
 	write !!
 	;
 	quit
@@ -242,7 +289,7 @@ dumpHelp
 	;
 dumpVersion
 	write %mindTrm("bgnd_black")
-	write %mindTrm("yellow"),"MIND for YottaDB:   ",?30,%mindTrm("light_cyan"),%mindVersion,!!
+	write %mindTrm("yellow"),"MIND for YottaDB:   ",?45,%mindTrm("light_cyan"),%mindVersion,!!
 	;
 	quit
 	;

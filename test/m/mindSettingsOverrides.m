@@ -84,7 +84,7 @@ DEFAULT5 	;@test use tls
     do writeToConfig^%mindTestUtils(.string)
     ;
     set *ret=$$runMind^%mindTestUtils()
-    set foundIx=$$findIndexInArray^%mindTestUtils("Use TLS:                    "_$C(27)_"[38;5;6mNO",.ret)
+    set foundIx=$$findIndexInArray^%mindTestUtils("Use TLS:                    "_$C(27)_"[38;5;6mNo",.ret)
     ;
     do eq^%ut(foundIx>0,1,"looking for tls")
     ;
@@ -374,7 +374,7 @@ TLS3 	;@test tls override with conf
     do writeToConfig^%mindTestUtils(.string)
     ;
     set *ret=$$runMind^%mindTestUtils()
-    set foundIx=$$findIndexInArray^%mindTestUtils("Use TLS:                    "_$C(27)_"[38;5;6mYES",.ret)
+    set foundIx=$$findIndexInArray^%mindTestUtils("Use TLS:                    "_$C(27)_"[38;5;6mYes",.ret)
     ;
     do eq^%ut(foundIx>0,1,"looking for tls")
     ;
@@ -391,7 +391,7 @@ TLS4 	;@test tls override with conf, then switch
     do writeToConfig^%mindTestUtils(.string)
     ;
     set *ret=$$runMind^%mindTestUtils("--use-tls=no")
-    set foundIx=$$findIndexInArray^%mindTestUtils("Use TLS:                    "_$C(27)_"[38;5;6mNO",.ret)
+    set foundIx=$$findIndexInArray^%mindTestUtils("Use TLS:                    "_$C(27)_"[38;5;6mNo",.ret)
     ;
     do eq^%ut(foundIx>0,1,"looking for tls")
     ;
@@ -768,7 +768,7 @@ TLSCHECK3 	;@test when both libs and config are installed and tls is on
     new string,LF,ret,foundIx
     ;
     set *ret=$$runMind^%mindTestUtils("--use-tls=yes")
-    set foundIx=$$findIndexInArray^%mindTestUtils($C(27)_"[38;5;3mUse TLS:                    "_$C(27)_"[38;5;6mYES",.ret)
+    set foundIx=$$findIndexInArray^%mindTestUtils($C(27)_"[38;5;3mUse TLS:                    "_$C(27)_"[38;5;6mYes",.ret)
     ;
     do eq^%ut(foundIx>0,1,"looking for uapi-dir")
     ;

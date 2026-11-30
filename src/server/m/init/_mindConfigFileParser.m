@@ -164,6 +164,42 @@ closeFile
 	. . set %mindParams("logExecFailureAsError")=$select(parRight="YES":1,1:0)
 	. ;
 	. ; ******************************
+	. ; socket-nagle=YES|NO
+	. ; ******************************
+	. if parLeft="socket-nagle" do  quit
+	. . if parRight="" write !,%mindTrm("red"),"  Warning on line ",ix,": socket-nagle requires yes or no..." quit
+	. . set parRight=$zconvert(parRight,"U")
+	. . if parRight'="YES",parRight'="NO" write !,%mindTrm("red"),"  Warning on line ",ix,": socket-nagle: only yes and no supported..." quit
+	. . set %mindParams("socketNagle")=$select(parRight="YES":1,1:0)
+	. ;
+	. ; ******************************
+	. ; socket-pool-interval=value
+	. ; ******************************
+	. if parLeft="socket-pool-interval" do  quit
+	. . if parRight=""!(parRight<1)!(parRight>900) write !,%mindTrm("red"),"  Warning on line ",ix,": socket-pool-interval must be between 1 and 900..." quit
+	. . set %mindParams("socketPoolInterval")=parRight
+	. ;
+	. ; ******************************
+	. ; socket-zbfsize=value
+	. ; ******************************
+	. if parLeft="socket-zbfsize" do  quit
+	. . if parRight=""!(parRight<1024)!(parRight>1048576) write !,%mindTrm("red"),"  Warning on line ",ix,": socket-zbfsize must be between 1024 and 1048576..." quit
+	. . set %mindParams("socketZbfsize")=parRight
+	. ;
+	. ; ******************************
+	. ; socket-zibfsize=value
+	. ; ******************************
+	. if parLeft="socket-zibfsize" do  quit
+	. . if parRight=""!(parRight<1024)!(parRight>1048576) write !,%mindTrm("red"),"  Warning on line ",ix,": socket-zibfsize must be between 1024 and 1048576..." quit
+	. . set %mindParams("socketzibfsize")=parRight
+	. ;
+	. ; ******************************
+	. ; stringify-m-record-length=value
+	. ; ******************************
+	. if parLeft="stringify-m-record-length" do  quit
+	. . if parRight=""!(parRight<256)!(parRight>1048576) write !,%mindTrm("red"),"  Warning on line ",ix,": stringify-m-record-length must be between 256 and 1048576..." quit
+	. . set %mindParams("stringifyMRecordLength")=parRight
+	. ;
 	. ; INVALID ENTRY
 	. ; ******************************
 	. write !,%mindTrm("red"),"  Warning on line ",ix,": Invalid switch..."

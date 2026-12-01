@@ -1079,13 +1079,6 @@ SOCKPOOLINT4 	;@test socket-pool-interval override with conf, then switch
 	quit
 	;
 	;
-
-
-
-
-
-
-
 JSONMRECLENGTH0	;@test
     quit
 JSONMRECLENGTH1	;@test -----------------  stringify-m-record-length

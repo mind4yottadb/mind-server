@@ -227,7 +227,7 @@ The number of MINUTES of inactivity to wait before to automatically disconnect.
 
 The counter gets reset on each executed command.
 
-> The default value is 30 minutes
+> The default value is 0 minutes
 
 ---
 

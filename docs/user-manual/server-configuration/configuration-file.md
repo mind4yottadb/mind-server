@@ -46,6 +46,15 @@ and it is created at installation time.
 - [`uds-file`](#uds-filefilename)
 - [`idle-timeout`](#idle-timeoutvalue)
 
+- [`ctrl-c`](#--ctrl-cvalue)
+- [`log-exec-failure-as-error`](#--log-exec-failure-as-errorvalue)
+- [`socket-nagle`](#--socket-naglevalue)
+- [`socket-pool-interval`](#--socket-pool-intervalvalue)
+- [`socket-zbfsize`](#--socket-zbfsizevalue)
+- [`socket-zbifsize`](#--socket-zbifsizevalue)
+- [`stringify-m-record-length`](#--stringify-m-record-lengthvalue)
+
+
 ##### Anything else will be discarded and return a 'warning', but won't prevent MIND from starting up.
 
 ---
@@ -188,6 +197,78 @@ The number of MINUTES of inactivity to wait before to automatically disconnect.
 
 The counter gets reset on each executed command.
 
-> The default value is 30 minutes
+> The default value is 0 minutes
 
 ---
+
+### ctrl-c={value}
+
+The action to take when CTRL-C is pressed:
+
+- `server-only` will terminate ONLY the socket server. Eventual running processes will keep on running
+- `all-processes` will terminate the socket server AND the running processes
+
+> The default value is `all-processes`
+
+---
+
+### log-exec-failure-as-error={value}
+
+If a command execution error gets logged as error.
+
+You can choose between `yes` and `no`.
+
+> The default value is `yes`
+
+---
+
+### socket-nagle={value}
+
+If the socket stack should use the nagle algorithm.
+
+You can choose between `yes` and `no`.
+
+> The default value is `no`
+
+---
+
+### socket-pool-interval={value}
+
+The delay in the socket pool read circuitry.
+
+You can choose a value between `1` and `900`. The value is expressed in ms.
+
+> The default value is `1`
+
+---
+
+### socket-zbfsize={value}
+
+The socket read buffer on the YottaDB side.
+
+You can choose a value between `1024` and `1048576`
+
+> The default value is `4096`
+
+---
+
+### socket-zibfsize={value}
+
+The socket read buffer used by the Kernel TCP stack
+
+You can choose a value between `1024` and `1048576`
+
+> The default value is `4096`
+
+---
+
+### stringify-m-record-length={value}
+
+The length of the array used to store the stringified JSON.
+
+You can choose a value between `256` and `1048576`
+
+> The default value is `16384`
+
+---
+

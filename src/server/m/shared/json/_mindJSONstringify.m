@@ -10,7 +10,8 @@ direct ;
 	set %ydberr=$get(%ydberr,"%MINDjsonerr")
 	new %ydbline,%ydbmax,%ydbsub,%ydberrors
 	;
-	set %ydbline=1,%ydbmax=100,%ydberrors=0 ; limit document lines to 100 characters
+	set %ydbline=1,%ydbmax=%mindParams("stringifyMRecordLength"),%ydberrors=0 ; limit document lines to 100 characters
+	do log^%mindLogger("JSON:",%ydbmax)
 	set @%ydbjson@(%ydbline)=""
 	; If first subscript is numeric, run array code and done
 	; https://groups.google.com/d/msg/comp.lang.mumps/RcogxQKtkJw/lN7AzAVzBAAJ

@@ -45,8 +45,9 @@ ENV ydb_xc_libcurl="/opt/yottadb/current/plugin/libcurl.xc"
 
 # Create dir structure and copy files
 RUN mkdir -p /opt/mind/m /opt/mind/test /opt/mind/test/m /opt/mind/o $ydb_dist/plugin/etc/mind $ydb_dist/plugin/etc/mind/uApi
-RUN mkdir -p /opt/mind/dirivers/js
+RUN mkdir -p /opt/mind/drivers/js
 COPY ./config $ydb_dist/plugin/etc/mind
+COPY ./CMakeLists.txt $ydb_dist/plugin/etc/mind/CMakeLists.txt
 
 # Initialize files for working directory
 WORKDIR /opt/mind
@@ -76,6 +77,7 @@ RUN mkcert -install -key-file /opt/yottadb/current/plugin/etc/mind/mind.key -cer
 # create globals for testing
 COPY test/mind-test-globals.zwr /opt/mind/test/
 COPY test/mindTestGlobals.zwr /opt/mind/test/
+COPY CMakeLists.txt /opt/mind/CMakeLists.txt
 RUN echo "Importing test globals..."
 RUN . $ydb_dist/ydb_env_set && $ydb_dist/mupip load -ignorechset /opt/mind/test/mindTestGlobals.zwr
 RUN . $ydb_dist/ydb_env_set && $ydb_dist/mupip load -ignorechset /opt/mind/test/mind-test-globals.zwr

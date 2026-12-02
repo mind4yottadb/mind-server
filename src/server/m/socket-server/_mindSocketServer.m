@@ -17,12 +17,13 @@
 ;
 	;
 start
-    new %mindIx,onInit,onInitCounter,onInitCode,onInitCodeCounter,newZroutines
+    new %mindIx,onInit,onInitCounter,onInitCode,onInitCodeCounter,newZroutines,level
 	; ****************************************
 	; mount root error handler
 	; ****************************************
 	new $etrap
 	set $etrap="goto rootErrorHandler^%mindSocketServer"
+	set level=-1
 	;
 	; ****************************************
 	; mount signal handler
@@ -121,6 +122,7 @@ start
 	;
 	use tcpio
 	;
+	set level=$zlevel
 loop ; Wait until we have a connection (infinite wait). ;
 	for  write /wait(10) quit:$key]""
 	;
@@ -161,6 +163,9 @@ rootErrorHandler ;
 	;
 	; if error is user defined it represents the exit code
 	zhalt:$zextract($ecode,2)="U" $zpiece($ecode,",",2)
+	;
+	; continue if we were in the listen loop
+	if level>-1 zgoto level:loop^%mindSocketServer
 	;
 	write !!,"**********************************"
 	write !,"*** An internal error occurred ***"

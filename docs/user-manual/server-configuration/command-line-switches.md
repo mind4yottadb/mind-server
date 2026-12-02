@@ -14,9 +14,9 @@
 
 # The command line switches
 
-There are several command line switches available to change the behaviour of the MIND server.
+There are several command line switches available to change the behavior of the MIND server.
 
-> Note: command line switches will override bothdefault values and values found in this configuration file.
+> Note: command line switches will override both default values and values found in this configuration file.
 
 ##### The following entries will be accepted
 
@@ -36,8 +36,18 @@ There are several command line switches available to change the behaviour of the
 - [`--show-app-details`](#--show-app-details)
 - [`--console-width`](#--console-widthvalue)
 - [`--idle-timeout`](#--idle-timeoutvalue)
+- [`--init-only`](#--init-only)
+- [`--protocol`](#--protocolvalue)
+- [`--uds-file`](#--uds-filefilename)
+- [`--ctrl-c`](#--ctrl-cvalue)
+- [`--log-exec-failure-as-error`](#--log-exec-failure-as-errorvalue)
+- [`--socket-nagle`](#--socket-naglevalue)
+- [`--socket-pool-interval`](#--socket-pool-intervalvalue)
+- [`--socket-zbfsize`](#--socket-zbfsizevalue)
+- [`--socket-zbifsize`](#--socket-zbifsizevalue)
+- [`--stringify-m-record-length`](#--stringify-m-record-lengthvalue)
 
-##### Anything else will be discarded and return a 'warning', but won't prevent MIND from starting up.
+> ##### Anything else will be discarded and return a 'warning', but won't prevent MIND from starting up.
 
 ---
 
@@ -70,7 +80,7 @@ Specify the UDS filename.
 
 > It will be internally prefixed by: `$ydb_dist/plugin/etc/mind/`
 
-The default value is `mind4yottadb`
+The default value is `mindm`
 
 > This value gets ignored when the `protocol` is set to `TCP`
 
@@ -217,6 +227,102 @@ The number of MINUTES of inactivity to wait before to automatically disconnect.
 
 The counter gets reset on each executed command.
 
-> The default value is 30 minutes
+> The default value is 0 minutes
 
 ---
+
+### --init-only
+
+It will go through the  initialization procedures, but won't start up the socket server and exit instead.
+
+---
+
+### --protocol={value}
+
+The socket protocol to be used for communication.
+
+You can choose between `tcp` and `uds`.
+
+> The default value is `tcp`
+
+---
+
+### --uds-file={filename}
+
+The filename used to share data when using the UDS protocol.
+
+> The default value is `mindm`
+
+---
+
+### --ctrl-c={value}
+
+The action to take when CTRL-C is pressed:
+
+- `server-only` will terminate ONLY the socket server. Eventual running processes will keep on running
+- `all-processes` will terminate the socket server AND the running processes
+
+> The default value is `all-processes`
+
+---
+
+### --log-exec-failure-as-error={value}
+
+If a command execution error gets logged as error.
+
+You can choose between `yes` and `no`.
+
+> The default value is `yes`
+
+---
+
+### --socket-nagle={value}
+
+If the socket stack should use the nagle algorithm.
+
+You can choose between `yes` and `no`.
+
+> The default value is `no`
+
+---
+
+### --socket-pool-interval={value}
+
+The delay in the socket pool read circuitry.
+
+You can choose a value between `1` and `900`. The value is expressed in ms.
+
+> The default value is `1`
+
+---
+
+### --socket-zbfsize={value}
+
+The socket read buffer on the YottaDB side.
+
+You can choose a value between `1024` and `1048576`
+
+> The default value is `4096`
+
+---
+
+### --socket-zibfsize={value}
+
+The socket read buffer used by the Kernel TCP stack
+
+You can choose a value between `1024` and `1048576`
+
+> The default value is `4096`
+
+---
+
+### --stringify-m-record-length={value}
+
+The length of the array used to store the stringified JSON.
+
+You can choose a value between `256` and `1048576`
+
+> The default value is `16384`
+
+---
+

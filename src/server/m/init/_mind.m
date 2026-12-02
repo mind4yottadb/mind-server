@@ -37,10 +37,15 @@ start(params)
 	set %mindParams("min")=80                                           ; INTERNAL: TCP port min value
 	set %mindParams("max")=49151                                        ; INTERNAL: TCP port max value
 	set %mindParams("udsBasePath")="$ydb_dist/plugin/etc/mind/"         ; INTERNAL: default base path for UDS
-	set %mindParams("udsFile")="mind4yottadb"                           ; default file for UDS
+	set %mindParams("udsFile")="mindm"                                  ; default file for UDS
 	set %mindParams("useTls")=0                                         ; TLS flag
 	set %mindParams("tlsInstalled")=0                                   ; INTERNAL: true if tls is installed
-	set %mindParams("consoleWidth")=132                                ; the width of the log console line. Does NOT apply to log files
+	set %mindParams("socketZbfsize")=4096                               ; YDB internal socket receive buffer size. 1024 - 1048576
+	set %mindParams("socketZibfsize")=4096                              ; TCP stack receive buffer 1024 - /proc/sys/net/core/rmem_max
+	set %mindParams("socketNagle")=0                                    ; Socket nagle algorithm
+	set %mindParams("socketPoolInterval")=1                             ; Socket pool interval 1 - 900
+	set %mindParams("stringifyMRecordLength")=16384                     ; Stringify M record length
+	set %mindParams("consoleWidth")=132                                 ; the width of the log console line. Does NOT apply to log files
 	set %mindParams("logLevel")=$$convertLevel^%mindLogger("commands")  ; current log level
 	set %mindParams("logFile")=""                                       ; log file, if present
 	set %mindParams("logDevice")=""                                     ; Linux device to be used for logging
@@ -62,7 +67,7 @@ start(params)
 	set %mindParams("serverInfo")=""                                    ; INTERNAL: get infos pre-populated, to speed up login
 	set %mindParams("zroutines")=""                                     ; INTERNAL: original $zroutines, to restore after testing .so and M files
 	set %mindParams("serverPid")=""                                     ; INTERNAL: process Id of the MIND server
-	set %mindParams("idleTimeout")=30                                   ; number of MINUTES of inactivity on the socket before to suicide
+	set %mindParams("idleTimeout")=0                                    ; number of MINUTES of inactivity on the socket before to suicide
 	set %mindParams("idleTimeout","ut")=0                               ; INTERNAL: $zut/1E6, internally used by idleTimeout
 	set %mindParams("idleTimeout","socketTimeout")=60                   ; INTERNAL: number of SECONDS to timeout and trigger the ticker
 	set %mindParams("sigusr2")=0                                        ; INTERNAL: true if SIGUSR2 can be processed
@@ -149,8 +154,8 @@ start(params)
 	; display splash screen
 	; -------------------------------
 	write %mindTrm("bgnd_black"),!
-	write %mindTrm("yellow"),"MIND for YottaDB:   ",?37,%mindTrm("light_cyan"),%mindVersion,!
-	write %mindTrm("yellow"),"Copyright:",?37,%mindTrm("light_cyan"),"(C) DnaSoft B.V. 2025",!
+	write %mindTrm("yellow"),"MIND:   ",?37,%mindTrm("light_cyan"),%mindVersion,!
+	write %mindTrm("yellow"),"Copyright:",?37,%mindTrm("light_cyan"),"(C) DnaSoft B.V. 2025-2027",!
 	write %mindTrm("yellow"),"YottaDB:   ",?37,%mindTrm("light_cyan"),$zpiece($ZYRELEASE," ",2),!
 	write %mindTrm("yellow"),"OS:   ",?37,%mindTrm("light_cyan"),$zpiece($ZYRELEASE," ",3),!
 	write %mindTrm("yellow"),"Platform:   ",?37,%mindTrm("light_cyan"),$zpiece($ZYRELEASE," ",4),!
@@ -161,9 +166,17 @@ start(params)
 	if %mindParams("protocol")="TCP" write %mindTrm("yellow")_"Listen port:",?37,%mindTrm("cyan")_%mindParams("port"),!
 	else  write %mindTrm("yellow")_"UDS file:",?37,%mindTrm("cyan")_%mindParams("udsBasePath")_%mindParams("udsFile"),!
 	write %mindTrm("yellow")_"Max sockets:",?37,%mindTrm("cyan")_$VIEW("MAX_SOCKETS"),!
+
+	write %mindTrm("yellow")_"Socket nagle algorithm:",?37,%mindTrm("cyan")_$select(%mindParams("socketNagle"):"Yes",1:"No"),!
+	write %mindTrm("yellow")_"Socket pool interval:",?37,%mindTrm("cyan")_%mindParams("socketPoolInterval")_" ms.",!
+	write %mindTrm("yellow")_"Socket YDB rbuffer size:",?37,%mindTrm("cyan")_%mindParams("socketZbfsize")_" bytes",!
+	write %mindTrm("yellow")_"Socket Kernel rbuffer size:",?37,%mindTrm("cyan")_%mindParams("socketZibfsize")_" bytes",!
+	write %mindTrm("yellow")_"Stringify M record length::",?37,%mindTrm("cyan")_%mindParams("stringifyMRecordLength")_" bytes",!
+
+
 	write %mindTrm("yellow")_"Session idle timeout:",?37,%mindTrm("cyan")_$select(%mindParams("idleTimeout")=0:"unlimited",1:%mindParams("idleTimeout")_" mins"),!
 	write %mindTrm("yellow")_"Char set:",?37,%mindTrm("cyan")_$zchset,!
-	write %mindTrm("yellow")_"Use TLS:",?37,%mindTrm("cyan")_$select(%mindParams("useTls"):"YES",1:$select(%mindParams("tlsInstalled"):"NO",1:"Not installed or configured")),!
+	write %mindTrm("yellow")_"Use TLS:",?37,%mindTrm("cyan")_$select(%mindParams("useTls"):"Yes",1:$select(%mindParams("tlsInstalled"):"No",1:"Not installed or configured")),!
 	write %mindTrm("yellow")_"Log level:",?37,%mindTrm("cyan")_$$convertLevelNumber^%mindLogger(%mindParams("logLevel")),!
 	write %mindTrm("yellow")_"Log to:",?37,%mindTrm("cyan")_$select(%mindParams("logFile")="":"CONSOLE",1:%mindParams("logFile")),!
 	write %mindTrm("yellow")_"Log exec failure as error:",?37,%mindTrm("cyan")_$select(%mindParams("logExecFailureAsError"):"Yes",1:"No"),!
@@ -174,7 +187,7 @@ start(params)
 	write %mindTrm("yellow")_"Errors dump:",?37,%mindTrm("cyan")_$select(%mindParams("errorDump")=0:"None",%mindParams("errorDump")=1:"Brief",1:"Extended"),!
 	write:%mindParams("initOnly") %mindTrm("yellow")_"Init only:",?37,%mindParams("initOnly"),!
 	write %mindTrm("yellow")_"User API dir:",?37,%mindTrm("cyan")_%mindParams("userApiDir"),!
-	write %mindTrm("yellow")_"SIGUSR2 handler:",?37,%mindTrm("cyan")_$select(%mindParams("sigusr2"):"YES",1:"NO"),!
+	write %mindTrm("yellow")_"SIGUSR2 handler:",?37,%mindTrm("cyan")_$select(%mindParams("sigusr2"):"Yes",1:"No"),!
 	write %mindTrm("yellow")_"CTRL-C handler:",?37,%mindTrm("cyan")_%mindParams("ctrl-c"),!
 	;
 	; reset terminal

@@ -17,7 +17,7 @@
 ; parameters:
 ;
 ; Returns:
-; <RESP3 SIMPLE STRING> {path}
+; <RESP3 SIMPLE STRING> {GUID}
 ;
 ; ************************************************************
 register
@@ -43,6 +43,30 @@ register
     merge ^%mindSessions("pools",%mindParams("pool","guid"),"pids")=%mindParams("pool","pids")
     ;
     set %mindRes="+"_%mindParams("pool","guid")_%mindCRLF
+    ;
+    quit
+    ;
+    ;
+; ************************************************************
+; addProcessToPool
+; ************************************************************
+; parameters:
+; 1 pool GUID
+; 2 PID
+;
+; Returns:
+; <RESP3 SIMPLE STRING> {path}
+;
+; ************************************************************
+addProcessToPool
+    if $get(%mindArgs(1))="" set %mindRes="-"_$$paramMissing^%mindErrors()_"No pool GUID provided"_%mindCRLF quit
+    if $data(^%mindSessions("pools",%mindArgs(1)))=0 set %mindRes="-"_$$paramBadValue^%mindErrors()_"The provided GUID does not belong to a pool"_%mindCRLF quit
+    if +$get(%mindArgs(2))=0 set %mindRes="-"_$$paramBadValue^%mindErrors()_"PID missing or not valid"_%mindCRLF quit
+    ;
+    set %mindParams("pool","pids",%mindArgs(2))=""
+    set ^%mindSessions("pools",%mindArgs(1),"pids",%mindArgs(2))=""
+    ;
+    set %mindRes="+ok"_%mindCRLF
     ;
     quit
     ;

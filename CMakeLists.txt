@@ -28,7 +28,7 @@ set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${ydbcmake_SOURCE_DIR}/ydbcmake/")
 
 project(MIND
 	LANGUAGES M
-	VERSION 0.32.0)
+	VERSION 0.33.0)
 find_package(YOTTADB REQUIRED)
 
 # The following switches can be passed to cmake using the -D option:
